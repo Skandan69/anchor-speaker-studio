@@ -11,9 +11,7 @@ async function run(){
   const folder='public/models/'+model;
   fs.mkdirSync(folder+'/onnx',{recursive:true});
   const files=['config.json','tokenizer.json','tokenizer_config.json',...(name.includes('whisper')?['generation_config.json','preprocessor_config.json','onnx/encoder_model_quantized.onnx','onnx/decoder_model_merged_quantized.onnx']:['onnx/model_quantized.onnx'])];
-  const meta=await fetch('https://huggingface.co/api/models/'+model);
-  if(!meta.ok)throw Error('metadata '+meta.status);
-  const ref=(await meta.json()).sha;
+  const ref=name.includes('whisper')?'79fb389fc764e7c395bd330e9531d9d32ada7049':'751bff37182d3f1213fa05d7196b954e230abad9';
   console.log(model,ref);
   for(const f of files){
    const dest=folder+'/'+f;

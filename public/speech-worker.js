@@ -1,5 +1,6 @@
 import {pipeline,env} from '/engine/transformers.min.js';
 env.allowRemoteModels=false;
+env.allowLocalModels=true;
 env.localModelPath='/models/';
 env.backends.onnx.wasm.wasmPaths=self.location.origin+'/engine/';
 env.backends.onnx.wasm.numThreads=1;
